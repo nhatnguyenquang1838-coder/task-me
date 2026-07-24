@@ -1,4 +1,4 @@
-name: PR publish Task Me Power
+name: PR diagnose Task Me Power build
 
 on:
   pull_request:
@@ -10,9 +10,9 @@ permissions:
   contents: write
 
 jobs:
-  publish:
+  diagnose:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - name: Check out exact reviewed provider source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -35,9 +35,9 @@ jobs:
       - run: python -m pip install -r .dw-power-dist/requirements-dev.txt
       - run: python .dw-power-dist/scripts/power_dist.py validate-recipe --recipe distribution/power-package.yaml
 
-      - name: Build deterministic distribution
+      - name: Capture build result
         run: |
-          set -euo pipefail
+          set +e
           python .dw-power-dist/scripts/power_dist.py build \
             --recipe distribution/power-package.yaml \
             --source . \
@@ -48,70 +48,26 @@ jobs:
             --source-sha ef0b890b1fb9140109c04cbb490b41d9aa94bfff \
             --source-date-epoch 0 \
             --templates-root .dw-power-dist/templates/power-runtime \
-            > .power-dist-result.json
+            > /tmp/publication-build.log 2>&1
+          rc=$?
+          echo "$rc" > /tmp/publication-build-exit-code.txt
+          cat /tmp/publication-build.log
+          exit 0
 
-      - name: Export result
-        id: result
-        run: |
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          r = json.loads(Path('.power-dist-result.json').read_text())
-          with Path(os.environ['GITHUB_OUTPUT']).open('a', encoding='utf-8') as f:
-              f.write(f"archive={r['archive']}\nchecksum={r['checksum']}\nstaging_root={r['staging_root']}\nsha256={r['sha256']}\n")
-          PY
-
-      - run: python .dw-power-dist/scripts/power_dist.py verify --package-root "${{ steps.result.outputs.staging_root }}"
-
-      - name: Smoke install and doctor
-        run: |
-          set -euo pipefail
-          consumer="$(mktemp -d)"
-          runtime="${{ steps.result.outputs.staging_root }}/lib/power_runtime.py"
-          python "$runtime" install --target "$consumer"
-          python "$runtime" doctor --target "$consumer"
-          python "$runtime" uninstall --target "$consumer"
-
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - name: Check out diagnostic branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          name: task-me-main-20260725.1-ef0b890
-          path: |
-            ${{ steps.result.outputs.archive }}
-            ${{ steps.result.outputs.checksum }}
-          if-no-files-found: error
+          ref: run-power-publish-pr-20260725
+          path: .diagnostic-branch
+          fetch-depth: 0
 
-      - name: Publish GitHub Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: main-20260725.1-ef0b890
-          ARCHIVE: ${{ steps.result.outputs.archive }}
-          CHECKSUM: ${{ steps.result.outputs.checksum }}
+      - name: Persist diagnostic output
         run: |
           set -euo pipefail
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$ARCHIVE" "$CHECKSUM" --clobber
-          else
-            gh release create "$TAG" "$ARCHIVE" "$CHECKSUM" --title "task-me $TAG" --notes "Source: ${GITHUB_REPOSITORY}@ef0b890b1fb9140109c04cbb490b41d9aa94bfff"
-          fi
-
-      - name: Synchronize power-dist
-        env:
-          STAGING_ROOT: ${{ steps.result.outputs.staging_root }}
-        run: |
-          set -euo pipefail
-          worktree="$(mktemp -d)"
-          if git ls-remote --exit-code --heads origin power-dist >/dev/null 2>&1; then
-            git fetch origin power-dist
-            git worktree add "$worktree" origin/power-dist
-            git -C "$worktree" switch -c power-dist
-          else
-            git worktree add --detach "$worktree"
-            git -C "$worktree" switch --orphan power-dist
-          fi
-          find "$worktree" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -a "$STAGING_ROOT"/. "$worktree"/
-          git -C "$worktree" add -A
-          git -C "$worktree" config user.name "github-actions[bot]"
-          git -C "$worktree" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C "$worktree" commit -m "dist: publish main-20260725.1-ef0b890"
-          git -C "$worktree" push origin HEAD:power-dist
+          cp /tmp/publication-build.log .diagnostic-branch/publication-build.log
+          cp /tmp/publication-build-exit-code.txt .diagnostic-branch/publication-build-exit-code.txt
+          git -C .diagnostic-branch config user.name "github-actions[bot]"
+          git -C .diagnostic-branch config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C .diagnostic-branch add publication-build.log publication-build-exit-code.txt
+          git -C .diagnostic-branch commit -m "test(power): capture publication build diagnostic"
+          git -C .diagnostic-branch push origin HEAD:run-power-publish-pr-20260725
