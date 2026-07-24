@@ -1,0 +1,48 @@
+apiVersion: dw.superapps/v1
+kind: PowerDistribution
+metadata:
+  id: task-me
+  name: Task Me
+  description: Skills-only Implementation Task Architect distribution.
+spec:
+  source:
+    repository: nhatnguyenquang1838-coder/task-me
+    defaultRef: main
+  package:
+    entrypoints:
+      - .kiro/skills/implementation-task-architect/SKILL.md
+    managedPaths:
+      - .kiro/skills/implementation-task-architect
+      - distribution/config
+      - distribution/contracts
+    runtimeTemplates: true
+  include:
+    - .kiro/skills/implementation-task-architect/**
+    - distribution/config/**
+    - distribution/contracts/**
+    - LICENSE
+  exclude:
+    - .ua/**
+    - .task-me/**
+    - .task-architect/config.json
+    - apps/**
+    - dashboard/**
+    - public/**
+    - .vercel/**
+    - node_modules/**
+    - coverage/**
+  forbidden:
+    paths:
+      - .gwc/tasks/**
+      - .ua/generated/**
+      - .task-me/**
+      - .task-architect/config.json
+      - apps/**
+      - dashboard/**
+      - vercel.json
+      - .vercel/**
+    contentPatterns:
+      - '(?i)BEGIN (RSA|OPENSSH|EC|DSA|PGP) PRIVATE KEY'
+  runtime:
+    dataRoot: .task-me
+    configRequired: false
