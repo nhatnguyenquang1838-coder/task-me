@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: vars.VERCEL_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:

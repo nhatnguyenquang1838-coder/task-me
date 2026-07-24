@@ -47,7 +47,7 @@ jobs:
   preview:
     name: Vercel Preview
     needs: ci
-    if: github.event.pull_request.draft == false
+    if: github.event.pull_request.draft == false && vars.VERCEL_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
