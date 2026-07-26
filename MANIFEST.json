@@ -58,20 +58,20 @@
     {
       "mode": "0600",
       "path": "POWER.yaml",
-      "sha256": "7e4eabbcdef12b70e76034dcba011edfea778a8e50b7b04fef69defac5d2fde7",
-      "size": 436
+      "sha256": "ab5366b64277302d4d9d0fccf7a342ce511a8fdbea3eab6485353d2ecc9b1f34",
+      "size": 468
     },
     {
       "mode": "0600",
       "path": "SOURCE.json",
-      "sha256": "7af4bd9a735ed71540297e617c549eb17375090d226d70586abeb7af0c3faabe",
+      "sha256": "cb7ca94b8680ce4511ac23b7d85c87dad52e9e3e3fc28bcc825f394e10782f5b",
       "size": 191
     },
     {
       "mode": "0600",
       "path": "VERSION",
-      "sha256": "eadb9a73332890710a31763600c565893f2e0da0765add457291fc0f217208d6",
-      "size": 24
+      "sha256": "fbb563cfdd21bc164a74dd967c674d5e5174c591f9f9199a42935e84134adec7",
+      "size": 56
     },
     {
       "mode": "0755",
@@ -145,8 +145,8 @@
     "powerId": "task-me",
     "sourceRef": "main",
     "sourceRepository": "nhatnguyenquang1838-coder/task-me",
-    "sourceSha": "ef0b890b1fb9140109c04cbb490b41d9aa94bfff",
-    "version": "main-20260725.1-ef0b890"
+    "sourceSha": "187586fb124a2687fef70c1c4a3a3b8b2cd02b09",
+    "version": "task-me-main-1-187586fb124a2687fef70c1c4a3a3b8b2cd02b09"
   },
   "spec": {
     "entrypoints": [

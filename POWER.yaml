@@ -3,7 +3,7 @@ kind: PowerPackage
 metadata:
   id: task-me
   name: Task Me
-  version: main-20260725.1-ef0b890
+  version: task-me-main-1-187586fb124a2687fef70c1c4a3a3b8b2cd02b09
   description: Skills-only Implementation Task Architect distribution.
 spec:
   entrypoints:
