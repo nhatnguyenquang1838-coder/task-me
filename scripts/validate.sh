@@ -7,6 +7,7 @@ node --test apps/work-item-service/test/*.test.js
 python3 .kiro/skills/implementation-task-architect/scripts/validate_config.py
 python3 tools/knowledge/validate_knowledge_store.py
 python3 .kiro/skills/implementation-task-architect/scripts/validate_output_layout.py .ua/generated/task-plans/demo-sla-plan
+python3 -m unittest tests/test_task_me_host_mode.py
 
 # Dashboard integration invariants.
 [ ! -d apps/ua-homepage ] || { echo 'ERROR: unused UA marketing homepage still exists'; exit 2; }
@@ -33,11 +34,12 @@ node --check apps/work-item-service/src/index.js
 node --check apps/work-item-service/src/http/server.js
 python3 - <<'PYCOMPILE'
 from pathlib import Path
-for root in (Path('tools'), Path('.kiro/skills/implementation-task-architect/scripts')):
+for root in (Path('tools'), Path('scripts'), Path('.kiro/skills/implementation-task-architect/scripts')):
     for path in root.rglob('*.py'):
         compile(path.read_text(encoding='utf-8'), str(path), 'exec')
 print('PYTHON_SYNTAX_VALID')
 PYCOMPILE
 
 echo 'DASHBOARD_INTEGRATION_VALID'
+echo 'HOST_MODE_VALIDATION_WIRED'
 echo 'PROJECT_VALID'

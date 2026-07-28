@@ -17,6 +17,7 @@
     "api:test": "node --test apps/work-item-service/test/*.test.js",
     "test": "node --test apps/work-item-service/test/*.test.js",
     "check": "bash scripts/validate.sh",
+    "host:validate": "python3 scripts/task-me-host.py validate",
     "setup:kiro": "bash scripts/install-kiro-agents.sh",
     "setup:deps": "bash scripts/install-dependencies.sh",
     "ua:query": "python3 tools/knowledge/query_knowledge.py",

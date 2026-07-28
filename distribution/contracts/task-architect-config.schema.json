@@ -4,40 +4,129 @@
   "title": "Task Me consumer configuration",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "folderMode", "repositoryRoot", "knowledgeRoot", "outputRoot", "runtimeRoot", "inputs", "output"],
+  "required": [
+    "schemaVersion",
+    "folderMode",
+    "repositoryRoot",
+    "knowledgeRoot",
+    "outputRoot",
+    "runtimeRoot",
+    "inputs",
+    "output"
+  ],
   "properties": {
-    "schemaVersion": {"const": "1.0"},
-    "folderMode": {"const": "per_task"},
-    "repositoryRoot": {"type": "string", "minLength": 1},
-    "knowledgeRoot": {"type": "string", "minLength": 1},
-    "outputRoot": {"type": "string", "minLength": 1},
-    "runtimeRoot": {"const": ".task-me"},
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "folderMode": {
+      "const": "per_task"
+    },
+    "repositoryRoot": {
+      "type": "string",
+      "minLength": 1
+    },
+    "knowledgeRoot": {
+      "type": "string",
+      "pattern": "^\\.ua(/.*)?$"
+    },
+    "outputRoot": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtimeRoot": {
+      "type": "string",
+      "pattern": "^\\.task-me(/.*)?$"
+    },
+    "hostMode": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "packageRoot": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hostRoot": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "inputs": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["requirements", "designs", "systemGraphs", "sourceRoots", "testRoots"],
+      "required": [
+        "requirements",
+        "designs",
+        "systemGraphs",
+        "sourceRoots",
+        "testRoots"
+      ],
       "properties": {
-        "requirements": {"type": "array", "items": {"type": "string"}},
-        "designs": {"type": "array", "items": {"type": "string"}},
-        "systemGraphs": {"type": "array", "items": {"type": "string"}},
-        "sourceRoots": {"type": "array", "items": {"type": "string"}},
-        "testRoots": {"type": "array", "items": {"type": "string"}}
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "designs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "systemGraphs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sourceRoots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "testRoots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "output": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["taskFolderPattern", "taskFiles"],
+      "required": [
+        "taskFolderPattern",
+        "taskFiles"
+      ],
       "properties": {
-        "taskFolderPattern": {"type": "string", "minLength": 1},
+        "taskFolderPattern": {
+          "type": "string",
+          "minLength": 1
+        },
         "taskFiles": {
           "type": "array",
           "minItems": 8,
           "uniqueItems": true,
-          "items": {"type": "string", "minLength": 1}
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     },
-    "notes": {"type": "array", "items": {"type": "string"}}
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
   }
 }

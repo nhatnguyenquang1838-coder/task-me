@@ -11,15 +11,20 @@ spec:
   package:
     entrypoints:
       - .kiro/skills/implementation-task-architect/SKILL.md
+      - scripts/task-me-host.py
     managedPaths:
       - .kiro/skills/implementation-task-architect
       - distribution/config
       - distribution/contracts
+      - scripts/task-me-host.py
+      - docs/HOST_MODE.md
     runtimeTemplates: true
   include:
     - .kiro/skills/implementation-task-architect/**
     - distribution/config/**
     - distribution/contracts/**
+    - scripts/task-me-host.py
+    - docs/HOST_MODE.md
     - LICENSE
   exclude:
     - .ua/**
