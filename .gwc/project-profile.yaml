@@ -1,0 +1,50 @@
+version: '1.0'
+profile_id: task-me
+project:
+  name: Task Me
+  timezone: Asia/Ho_Chi_Minh
+  default_language: en
+  description: Skills-only implementation task architect package for DW SUPER host projects.
+repository:
+  owner: nhatnguyenquang1838-coder
+  name: task-me
+  url: https://github.com/nhatnguyenquang1838-coder/task-me
+  default_branch: main
+  protected_branches:
+    - main
+  write_enabled: true
+  identity_status: verified
+connectors:
+  git_provider:
+    - GitHub
+context:
+  governance_from_protected_base: true
+  session_root: /mnt/data/dw_super_sessions/<YYYYMMDD-HHMM>-<TASK-ID>/
+  read_first:
+    - AGENTS.md
+    - package.json
+    - README.md
+    - distribution/power-package.yaml
+    - .gwc/project-profile.yaml
+commands:
+  package_manager: npm
+  validation_candidates:
+    - npm run check
+    - npm run host:validate -- --host-root <consumer-root> --config .task-me/task-architect.yaml
+  execution_note: Use host mode for external superprojects; do not start dashboard unless explicitly requested.
+ci:
+  provider: github-actions
+  recheck_delay: PT2M
+  required_workflows_discovery: true
+deployment:
+  provider: none
+  authority_gate: G5_DEPLOY
+production_data:
+  provider: none
+  authority_gate: G6_PRODUCTION_DATA
+boundaries:
+  - no production deployment
+  - no release without explicit release authority
+  - no production data mutation
+  - no credential or secret mutation
+  - no dashboard requirement for skills-only usage
