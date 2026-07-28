@@ -4,6 +4,10 @@ repositoryRoot: .
 knowledgeRoot: .ua
 outputRoot: .ua/generated/task-plans
 runtimeRoot: .task-me
+hostMode:
+  enabled: true
+  packageRoot: null
+  hostRoot: .
 inputs:
   requirements: []
   designs: []
@@ -22,5 +26,6 @@ output:
     - evidence.json
     - decisions.md
 notes:
-  - Copy and adapt this file into the consumer-owned configuration location.
+  - Copy and adapt this file into the consumer-owned .task-me/task-architect.yaml.
   - Installation does not create tasks, plans, branches, issues, or pull requests.
+  - Host mode validates boundaries only; planning output remains output-only.
